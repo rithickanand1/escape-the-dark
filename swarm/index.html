@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star Swarm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="../assets/index-CDkPAOwW.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/chiptune-DG7LHlWG.js">
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="../assets/index-B-6JK5sO.css">
+  </head>
+  <body>
+    <div id="game"></div>
+
+    <div id="hud" class="hidden">
+      <span id="hud-hearts" aria-label="Hearts left"></span>
+      <span id="hud-level">Level 1</span>
+      <span id="hud-score">0</span>
+    </div>
+
+    <div id="boss-bar" class="hidden" aria-live="polite">
+      <span id="boss-name"></span>
+      <div class="boss-track"><div id="boss-fill"></div></div>
+    </div>
+
+    <ul id="hud-upgrades" class="hidden" aria-label="Your upgrades"></ul>
+
+    <div id="banner" class="hidden" aria-live="polite"></div>
+
+    <div id="choose-screen" class="screen hidden">
+      <h2 id="choose-title">Choose an upgrade</h2>
+      <div id="upgrade-cards" class="upgrade-cards"></div>
+      <p class="hint">Click one, or press 1 or 2</p>
+    </div>
+
+    <div id="home-screen" class="screen">
+      <a class="arcade-link" href="../">&larr; Arcade Dungeon</a>
+      <h1>Star Swarm</h1>
+      <p class="tagline">Alien ships swarm the top of the screen. Your ship fires on its own, so fly, dodge their shots, and clear each wave. Every level brings a tougher swarm.</p>
+      <ul class="controls">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to fly</li>
+        <li>3 hearts. Gunships (orange) take 3 hits. Lancers (pink) aim at you.</li>
+        <li>Pick an upgrade every 2 levels. A boss attacks every 5 levels: beat all 10 to win.</li>
+      </ul>
+      <button id="start-button">Start</button>
+      <p class="hint">or press Enter</p>
+      <p class="best">Best score <span id="home-best">0</span></p>
+      <div id="checkpoints" class="checkpoints hidden">
+        <p class="hint">Or continue from a checkpoint (the level after a boss you beat). You pick your upgrades first; the score will not count toward your best.</p>
+        <div id="checkpoint-buttons" class="buttons"></div>
+      </div>
+    </div>
+
+    <div id="over-screen" class="screen hidden">
+      <h1>Game over</h1>
+      <p class="result">Score <span id="result-score"></span></p>
+      <p class="result">Reached level <span id="result-level"></span></p>
+      <p class="result" id="result-best"></p>
+      <div class="buttons">
+        <button id="again-button">Play again</button>
+        <button id="home-button" class="secondary">Home</button>
+      </div>
+      <p class="hint">Enter to play again</p>
+    </div>
+
+    <div id="won-screen" class="screen hidden">
+      <h1>You win!</h1>
+      <p class="result">All 10 bosses destroyed</p>
+      <p class="result">Score <span id="won-score"></span></p>
+      <p class="result">Time <span id="won-time"></span></p>
+      <p class="result" id="won-best"></p>
+      <div class="buttons">
+        <button id="won-again-button">Play again</button>
+        <button id="won-home-button" class="secondary">Home</button>
+      </div>
+    </div>
+
+  </body>
+</html>
