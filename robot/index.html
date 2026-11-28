@@ -7,14 +7,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-BMf8ULXn.js"></script>
+    <script type="module" crossorigin src="../assets/index-ClflClHT.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-ofkEQTA3.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-am-uNLNX.css">
   </head>
   <body>
     <div id="game"></div>
 
     <div id="hud" class="hidden">
+      <span id="hud-hearts" aria-label="Hearts left"></span>
+      <span id="hud-level">Level 1</span>
       <span>Coins <span id="hud-coins">0</span></span>
       <span id="hud-time">0:00.0</span>
     </div>
@@ -22,24 +24,29 @@
     <div id="home-screen" class="screen">
       <a class="arcade-link" href="../">&larr; Arcade Dungeon</a>
       <h1>Junkyard Robot</h1>
-      <p class="tagline">Run and jump through the junkyard. Grab the coins, mind the gaps, reach the flag.</p>
+      <p class="tagline">Run and jump through the junkyard. Grab the coins, mind the gaps, reach the flag. Drones and tires cost you a heart if they touch you, so jump over them or dash into them to smash them.</p>
       <ul class="controls">
         <li><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> run</li>
-        <li><kbd>Space</kbd>, <kbd>&uarr;</kbd> or <kbd>W</kbd> jump (hold to jump higher)</li>
+        <li><kbd>Space</kbd>, <kbd>&uarr;</kbd> or <kbd>W</kbd> jump (hold to jump higher, press again in the air to double jump)</li>
+        <li><kbd>Shift</kbd> dash punch</li>
       </ul>
       <button id="start-button">Start</button>
       <p class="hint">or press Enter</p>
+      <h2 class="levels-heading">Levels</h2>
+      <div id="level-grid" class="level-grid"></div>
+      <p class="hint">Beat a level to unlock the next one.</p>
     </div>
 
     <div id="complete-screen" class="screen hidden">
-      <h1>Level complete!</h1>
+      <h1 id="complete-title">Level complete!</h1>
       <p class="result">Time <span id="result-time"></span></p>
       <p class="result">Coins <span id="result-coins"></span></p>
       <div class="buttons">
-        <button id="again-button">Play again</button>
+        <button id="next-button">Next level</button>
+        <button id="again-button" class="secondary">Play again</button>
         <button id="home-button" class="secondary">Home</button>
       </div>
-      <p class="hint">Enter to play again</p>
+      <p class="hint" id="complete-hint">Enter for the next level</p>
     </div>
 
   </body>
