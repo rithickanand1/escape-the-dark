@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operation Low Tide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="../assets/index-5eMqC5vE.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
+    <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
+    <link rel="stylesheet" crossorigin href="../assets/index-MvDQRpTA.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <canvas id="held-gun" class="hidden" width="96" height="64"></canvas>
+    <div id="hurt-flash"></div>
+    <div id="fade"><div id="floor-title"></div></div>
+    <div id="crosshair" class="hidden"></div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div id="hud-floor"></div>
+        <div id="hud-objective"></div>
+      </div>
+      <div class="hud-top-right">
+        <div>Codes <span id="hud-codes">0</span>/2</div>
+        <div>Soldiers left <span id="hud-enemies">0</span></div>
+      </div>
+      <div class="hud-bottom-left">Health <span id="hud-health">100</span></div>
+      <div class="hud-bottom-right"><span id="hud-weapon">Pistol</span> <span id="hud-ammo"></span></div>
+      <div id="defuse" class="hidden">Defusing... <div class="defuse-track"><div id="defuse-fill"></div></div></div>
+    </div>
+
+    <div id="message" class="hidden" aria-live="polite"></div>
+
+    <div id="briefing" class="screen">
+      <a class="arcade-link" href="../">&larr; Arcade Dungeon</a>
+      <p class="stamp">Top secret</p>
+      <h1>Operation Low Tide</h1>
+      <p class="story">
+        June 1944. Enemy engineers have hidden a huge bomb in the deepest vault of a coastal bunker, set to bring
+        down the cliffs on the beaches below. It can only be stopped with two deactivation codes, kept by the
+        garrison inside.
+      </p>
+      <p class="story">Land on the beach at night, sneak into the bunker, defeat the soldiers on every floor, recover both codes, and defuse the bomb.</p>
+      <ul class="controls">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Click</kbd> shoot (hold to keep firing)</li>
+        <li><kbd>1</kbd>-<kbd>4</kbd> or scroll: switch guns &nbsp; Walk over items to pick them up &nbsp; <kbd>Esc</kbd> pause</li>
+      </ul>
+      <label class="mouse-speed">Mouse speed <input type="range" class="mouse-speed-input" min="0.5" max="2" step="0.1" value="1" /></label>
+      <button id="start-button">Begin mission</button>
+    </div>
+
+    <div id="paused" class="screen hidden">
+      <h2>Paused</h2>
+      <p class="story"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, mouse to look, click to shoot, <kbd>1</kbd>-<kbd>4</kbd> or scroll to switch guns. Walk over items to pick them up.</p>
+      <button id="resume-button">Click to continue</button>
+      <label class="mouse-speed">Mouse speed <input type="range" class="mouse-speed-input" min="0.5" max="2" step="0.1" value="1" /></label>
+      <a class="arcade-link-inline" href="../">Leave to the Arcade Dungeon</a>
+    </div>
+
+    <div id="dead" class="screen hidden">
+      <h2>You were killed</h2>
+      <p class="story">Try this floor again with what you had when you reached it.</p>
+      <div class="buttons">
+        <button id="retry-button">Retry floor</button>
+        <button id="restart-button" class="secondary">Restart mission</button>
+      </div>
+    </div>
+
+    <div id="won" class="screen hidden">
+      <p class="stamp">Mission complete</p>
+      <h2>The bomb is defused</h2>
+      <p class="story">The cliffs stand and the beaches are safe. Well done, soldier.</p>
+      <p class="result">Time <span id="won-time"></span> &nbsp; Soldiers defeated <span id="won-kills"></span></p>
+      <div class="buttons">
+        <button id="again-button">Play again</button>
+        <a class="button-link secondary" href="../">Arcade Dungeon</a>
+      </div>
+    </div>
+
+  </body>
+</html>
