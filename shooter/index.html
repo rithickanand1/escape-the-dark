@@ -6,12 +6,12 @@
     <title>Operation Low Tide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-DybYyOzJ.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="../assets/index-CwNEsYRh.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
     <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-CzcmMypj.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-SCWYx33I.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -42,23 +42,57 @@
 
     <div id="message" class="hidden" aria-live="polite"></div>
 
-    <div id="briefing" class="screen">
-      <a class="arcade-link" href="../">&larr; Arcade Dungeon</a>
-      <p class="stamp">Top secret</p>
-      <h1>Operation Low Tide</h1>
-      <p class="story">
-        June 1944. Enemy engineers have hidden a huge bomb in the deepest vault of a coastal bunker, set to bring
-        down the cliffs on the beaches below. It can only be stopped with two deactivation codes, kept by the
-        garrison inside.
-      </p>
-      <p class="story">Land on the beach at night, sneak into the bunker, defeat the soldiers on every floor, recover both codes, and defuse the bomb. Soldiers who haven't noticed you go down fast, so stay out of sight when you can.</p>
-      <ul class="controls">
-        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move &nbsp; <kbd>Mouse</kbd> look &nbsp; <kbd>Click</kbd> or <kbd>Space</kbd> shoot (hold to keep firing)</li>
-        <li><kbd>1</kbd>-<kbd>4</kbd> or scroll: switch guns &nbsp; Walk over items to pick them up &nbsp; <kbd>Esc</kbd> pause</li>
-      </ul>
-      <label class="mouse-speed">Mouse speed <input type="range" class="mouse-speed-input" min="0.5" max="2" step="0.1" value="1" /></label>
-      <button id="start-button">Begin mission</button>
-      <p class="lock-note hidden">Your browser didn't let the game take over the mouse. Click the button again (and make sure this window is in front).</p>
+    <div id="briefing" class="title-screen">
+      <canvas id="title-scene" aria-hidden="true"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <header class="title-logo">
+        <p class="title-small">Operation</p>
+        <h1 class="title-big">Low Tide</h1>
+        <p class="tagline">Atlantic coast &middot; June 1944</p>
+      </header>
+
+      <nav class="title-menu" id="title-menu" aria-label="Main menu">
+        <button class="menu-item" id="start-button">Start mission</button>
+        <button class="menu-item" data-panel="briefing-panel">Briefing</button>
+        <button class="menu-item" data-panel="controls-panel">Controls</button>
+        <button class="menu-item" data-panel="options-panel">Options</button>
+        <a class="menu-item" href="../">Arcade Dungeon</a>
+      </nav>
+
+      <section class="title-panel dossier hidden" id="briefing-panel" aria-label="Briefing">
+        <p class="stamp">Top secret</p>
+        <h2>Mission briefing</h2>
+        <p class="story">
+          Enemy engineers have hidden a huge bomb in the deepest vault of a coastal bunker, set to bring down the
+          cliffs on the beaches below. It can only be stopped with two deactivation codes, kept by the garrison inside.
+        </p>
+        <p class="story">Land on the beach at night, sneak into the bunker, defeat the soldiers on every floor, recover both codes, and defuse the bomb before its timer runs out. Soldiers who haven't noticed you go down fast, so stay out of sight when you can.</p>
+        <button class="menu-item panel-back">Back</button>
+      </section>
+
+      <section class="title-panel hidden" id="controls-panel" aria-label="Controls">
+        <h2 class="panel-title">Controls</h2>
+        <dl class="control-list">
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
+          <dt><kbd>Mouse</kbd></dt><dd>Look around</dd>
+          <dt><kbd>Click</kbd> or <kbd>Space</kbd></dt><dd>Shoot (hold to keep firing)</dd>
+          <dt><kbd>1</kbd>-<kbd>4</kbd> or scroll</dt><dd>Switch guns</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
+        </dl>
+        <p class="panel-note">Walk over items to pick them up. Doors open by themselves.</p>
+        <button class="menu-item panel-back">Back</button>
+      </section>
+
+      <section class="title-panel hidden" id="options-panel" aria-label="Options">
+        <h2 class="panel-title">Options</h2>
+        <label class="mouse-speed">Mouse speed <input type="range" class="mouse-speed-input" min="0.5" max="2" step="0.1" value="1" /></label>
+        <p class="panel-note">Kept in this browser for next time.</p>
+        <button class="menu-item panel-back">Back</button>
+      </section>
+
+      <p class="lock-note hidden">Your browser didn't let the game take over the mouse. Choose Start mission again (and make sure this window is in front).</p>
+      <footer class="title-footer"><span>&uarr; &darr; choose</span><span>Enter select</span><span class="blink">Press Enter</span></footer>
     </div>
 
     <div id="paused" class="screen hidden">
