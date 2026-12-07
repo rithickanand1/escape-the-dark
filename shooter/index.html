@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-CwNEsYRh.js"></script>
+    <script type="module" crossorigin src="../assets/index-B4W3mNiD.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
     <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-SCWYx33I.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-BqjWQWRc.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -27,7 +27,7 @@
         <div id="hud-floor"></div>
         <div id="hud-objective"></div>
       </div>
-      <div id="bomb-timer" class="hidden">Bomb <span id="bomb-clock">3:00</span></div>
+      <div id="bomb-timer" class="hidden">Bomb <span id="bomb-clock">4:00</span></div>
       <div class="hud-top-right">
         <div>Codes <span id="hud-codes">0</span>/2</div>
         <div>Soldiers left <span id="hud-enemies">0</span></div>
@@ -36,6 +36,11 @@
       <div class="hud-bottom-right">
         <div id="hud-guns"></div>
         <span id="hud-weapon">Pistol</span>
+      </div>
+      <div id="sound-ring" aria-hidden="true"></div>
+      <div id="guide" class="hidden">
+        <svg id="guide-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L15 11 L10 11 L10 15 L6 15 L6 11 L1 11 Z" /></svg>
+        <span id="guide-label"></span>
       </div>
       <div id="defuse" class="hidden">Defusing... <div class="defuse-track"><div id="defuse-fill"></div></div></div>
     </div>
