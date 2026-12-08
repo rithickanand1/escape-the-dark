@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-Ff0-n3fI.js"></script>
+    <script type="module" crossorigin src="../assets/index-pGX0NhVQ.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
+    <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-6UD1zufA.js">
     <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-6bHtgoOq.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-yBIynMxj.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -35,6 +35,8 @@
       <div class="hud-bottom-left">Health <span id="hud-health">100</span> <span id="hud-sneak" class="hidden">Sneaking</span></div>
       <div class="hud-bottom-right">
         <div id="hud-guns"></div>
+        <div id="hud-fuel" class="hidden">Fuel <div class="fuel-track"><div id="hud-fuel-fill"></div></div></div>
+        <div id="hud-grenades">Grenades <span id="hud-grenade-count">1</span> <kbd>G</kbd></div>
         <span id="hud-weapon">Pistol</span>
       </div>
       <div id="sound-ring" aria-hidden="true"></div>
@@ -85,7 +87,8 @@
           <dt><kbd>Mouse</kbd></dt><dd>Look around</dd>
           <dt><kbd>Click</kbd> or <kbd>Space</kbd></dt><dd>Shoot (hold to keep firing)</dd>
           <dt><kbd>Shift</kbd> (hold)</dt><dd>Sneak: slower, but soldiers can't hear your steps</dd>
-          <dt><kbd>1</kbd>-<kbd>4</kbd> or scroll</dt><dd>Switch guns</dd>
+          <dt><kbd>1</kbd>-<kbd>7</kbd> or scroll</dt><dd>Switch weapons: knife, pistol, and any guns you find</dd>
+          <dt><kbd>G</kbd></dt><dd>Throw a grenade (it goes off after 2 seconds: get clear)</dd>
           <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
         </dl>
         <p class="panel-note">Walk over items to pick them up. Doors open by themselves.</p>
@@ -110,9 +113,20 @@
       <footer class="title-footer"><span>&uarr; &darr; choose</span><span>Enter select</span><span class="blink">Press Enter</span></footer>
     </div>
 
+    <div id="intro" class="hidden" aria-label="Story">
+      <canvas id="intro-scene" aria-hidden="true"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="intro-text">
+        <p id="intro-place"></p>
+        <p id="intro-caption" aria-live="polite"></p>
+        <p id="intro-ready" class="hidden blink">Click or press Enter to begin</p>
+      </div>
+      <p class="intro-keys"><span>Enter next</span><span>Esc skip</span></p>
+    </div>
+
     <div id="paused" class="screen hidden">
       <h2>Paused</h2>
-      <p class="story"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, mouse to look, click or Space to shoot, <kbd>1</kbd>-<kbd>4</kbd> or scroll to switch guns. Walk over items to pick them up.</p>
+      <p class="story"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, mouse to look, click or Space to shoot, <kbd>1</kbd>-<kbd>7</kbd> or scroll to switch weapons, <kbd>G</kbd> to throw a grenade. Walk over items to pick them up.</p>
       <button id="resume-button">Click to continue</button>
       <p class="lock-note hidden">Your browser didn't let the game take over the mouse. Click again (and make sure this window is in front).</p>
       <label class="mouse-speed">Mouse speed <input type="range" class="mouse-speed-input" min="0.5" max="2" step="0.1" value="1" /></label>
