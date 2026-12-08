@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-B4W3mNiD.js"></script>
+    <script type="module" crossorigin src="../assets/index-Q85LDM6t.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
     <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-BqjWQWRc.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-BcPM-gT1.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -32,7 +32,7 @@
         <div>Codes <span id="hud-codes">0</span>/2</div>
         <div>Soldiers left <span id="hud-enemies">0</span></div>
       </div>
-      <div class="hud-bottom-left">Health <span id="hud-health">100</span></div>
+      <div class="hud-bottom-left">Health <span id="hud-health">100</span> <span id="hud-sneak" class="hidden">Sneaking</span></div>
       <div class="hud-bottom-right">
         <div id="hud-guns"></div>
         <span id="hud-weapon">Pistol</span>
@@ -82,6 +82,7 @@
           <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
           <dt><kbd>Mouse</kbd></dt><dd>Look around</dd>
           <dt><kbd>Click</kbd> or <kbd>Space</kbd></dt><dd>Shoot (hold to keep firing)</dd>
+          <dt><kbd>Shift</kbd> (hold)</dt><dd>Sneak: slower, but soldiers can't hear your steps</dd>
           <dt><kbd>1</kbd>-<kbd>4</kbd> or scroll</dt><dd>Switch guns</dd>
           <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
         </dl>
