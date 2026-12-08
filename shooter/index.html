@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Special+Elite&family=VT323&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="../assets/index-Q85LDM6t.js"></script>
+    <script type="module" crossorigin src="../assets/index-Ff0-n3fI.js"></script>
     <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="../assets/BufferGeometryUtils-YyFpQsMk.js">
     <link rel="modulepreload" crossorigin href="../assets/chiptune-BRRZnnXF.js">
-    <link rel="stylesheet" crossorigin href="../assets/index-BcPM-gT1.css">
+    <link rel="stylesheet" crossorigin href="../assets/index-6bHtgoOq.css">
   </head>
   <body>
     <canvas id="view"></canvas>
@@ -46,6 +46,7 @@
     </div>
 
     <div id="message" class="hidden" aria-live="polite"></div>
+    <div id="badge-popup" class="hidden" aria-live="polite"></div>
 
     <div id="briefing" class="title-screen">
       <canvas id="title-scene" aria-hidden="true"></canvas>
@@ -60,6 +61,7 @@
       <nav class="title-menu" id="title-menu" aria-label="Main menu">
         <button class="menu-item" id="start-button">Start mission</button>
         <button class="menu-item" data-panel="briefing-panel">Briefing</button>
+        <button class="menu-item" data-panel="badges-panel">Badges</button>
         <button class="menu-item" data-panel="controls-panel">Controls</button>
         <button class="menu-item" data-panel="options-panel">Options</button>
         <a class="menu-item" href="../">Arcade Dungeon</a>
@@ -87,6 +89,13 @@
           <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
         </dl>
         <p class="panel-note">Walk over items to pick them up. Doors open by themselves.</p>
+        <button class="menu-item panel-back">Back</button>
+      </section>
+
+      <section class="title-panel hidden" id="badges-panel" aria-label="Badges">
+        <h2 class="panel-title">Badges</h2>
+        <p class="panel-note" id="badges-count"></p>
+        <ul class="badge-list" id="badge-list"></ul>
         <button class="menu-item panel-back">Back</button>
       </section>
 
@@ -123,6 +132,7 @@
       <p class="stamp">Mission complete</p>
       <h2>The bomb is defused</h2>
       <p class="story">The cliffs stand and the beaches are safe. Well done, soldier.</p>
+      <div id="won-badges" class="won-badges hidden"></div>
       <p class="result">Time <span id="won-time"></span> &nbsp; Bomb timer left <span id="won-spare"></span> &nbsp; Soldiers defeated <span id="won-kills"></span> &nbsp; Times killed <span id="won-deaths"></span></p>
       <div class="buttons">
         <button id="again-button">Play again</button>
